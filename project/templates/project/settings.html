@@ -1,109 +1,141 @@
-{% extends 'base.html' %}
-{% load static %}
-
-{% block title %}
-Settings | Aptech DB
-{% endblock title %}
-
-{% block content %}
+{% extends 'base.html' %} {% load static %} {% block title %} Settings | Aptech
+DB {% endblock title %} {% block content %}
 
 <div class="">
-   <div class="p-3 rounded-lg  bg-darkBlue text-white">
-      <h1 class="text-lg font-medium">Settings</h1>
-   </div>
-   <div class="p-3 grid grid-cols-1 md:grid-cols-2 gap-3 bg-white rounded-lg mt-3">
+  <div class="bg-darkBlue rounded-lg p-3 text-white">
+    <h1 class="text-lg font-medium">Settings</h1>
+  </div>
+  <div
+    class="mt-3 grid grid-cols-1 gap-3 rounded-lg bg-white p-3 md:grid-cols-2"
+  >
+    <div class="px-3 text-center">
+      <img
+        src="{% static 'img/default_avatar.png' %}"
+        alt=""
+        class="mx-auto h-32 w-32 rounded-full"
+      />
+      <h1 class="mt-2 text-xl font-medium capitalize text-gray-900">
+        {{request.user.username}}
+      </h1>
+      <p class="text-md text-gray-500">{{request.user.email}}</p>
 
-      <div class="text-center px-3">
-         <img src="{% static 'img/default_avatar.png' %}" alt="" class="rounded-full w-32 h-32 mx-auto">
-         <h1 class="text-xl mt-2 font-medium text-gray-900 capitalize">{{request.user.username}}</h1>
-         <p class="text-md text-gray-500">{{request.user.email}}</p>
+      <!-- Edit Profile Form -->
+      <div class="mt-5">
+        <label
+          for="my-modal-3"
+          class="modal-button bg-darkBlue text mt-3 cursor-pointer rounded-full px-6 py-2 capitalize text-white"
+        >
+          <span class="text-md font-medium">Edit Profile</span>
+          <ion-icon name="create"></ion-icon>
+        </label>
+        <br /><br />
 
-         <!-- Edit Profile Form -->
-         <div class="mt-5">
+        <input type="checkbox" id="my-modal-3" class="modal-toggle" />
+        <div class="modal">
+          <div class="modal-box relative">
+            <label
+              for="my-modal-3"
+              class="btn btn-sm btn-circle absolute right-2 top-2"
+              >✕</label
+            >
+            <h3 class="text-lg font-semibold">Edit your profile</h3>
 
-            <label for="my-modal-3"
-               class="modal-button rounded-full bg-darkBlue text-white mt-3 px-6 py-2 text capitalize cursor-pointer">
-               <span class="text-md font-medium">Edit Profile</span>
-               <ion-icon name="create"></ion-icon>
-            </label>
-            <br><br>
-
-            <input type="checkbox" id="my-modal-3" class="modal-toggle" />
-            <div class="modal">
-               <div class="modal-box relative">
-                  <label for="my-modal-3" class="btn btn-sm btn-circle absolute right-2 top-2">✕</label>
-                  <h3 class="text-lg font-semibold">Edit your profile</h3>
-
-                  <form action="{% url 'edit_profile' %}" method="post">
-                     {% csrf_token %}
-                     <!-- Username Input -->
-                     <div class="mt-8">
-                        <label class="block mb-2 text-sm font-medium text-gray-600 text-left"
-                           for="LoggingUsername">Username:</label>
-                        <input id="LoggingUsername"
-                           class="border placeholder:font-normal font-semibold mt-1 mb-3 border-gray-300 text-gray-900 text-md rounded-lg focus:border-darkBlue focus:ring-blue-300 focus:ring-opacity-40 focus:outline-none focus:ring block w-full pl-3 p-2.5"
-                           type="text" name="username" required value="{{request.user.username}}">
-                     </div>
-                     <!-- Email Input -->
-                     <div class="mt-4">
-                        <label class="block mb-2 text-sm font-medium text-gray-600 text-left"
-                           for="LoggingEmailAddress">Email Address:</label>
-                        <input id="LoggingEmailAddress"
-                           class="border placeholder:font-normal font-semibold mt-1 mb-3 border-gray-300 text-gray-900 text-md rounded-lg focus:border-darkBlue focus:ring-blue-300 focus:ring-opacity-40 focus:outline-none focus:ring block w-full pl-3 p-2.5"
-                           type="text" name="email" required value="{{request.user.email}}">
-                     </div>
-                     <div class="mt-4 ml-auto">
-                        <button type="submit" class="bg-darkBlue py-2 px-5 text-white rounded-md font-medium">
-                           <ion-icon name="save"></ion-icon>
-                           Save
-                        </button>
-                     </div>
-                  </form>
-
-               </div>
-            </div>
-
-         </div>
+            <form action="{% url 'edit_profile' %}" method="post">
+              {% csrf_token %}
+              <!-- Username Input -->
+              <div class="mt-8">
+                <label
+                  class="mb-2 block text-left text-sm font-medium text-gray-600"
+                  for="LoggingUsername"
+                  >Username:</label
+                >
+                <input
+                  id="LoggingUsername"
+                  class="text-md focus:border-darkBlue mt-1 mb-3 block w-full rounded-lg border border-gray-300 p-2.5 pl-3 font-semibold text-gray-900 placeholder:font-normal focus:outline-none focus:ring focus:ring-blue-300 focus:ring-opacity-40"
+                  type="text"
+                  name="username"
+                  required
+                  value="{{request.user.username}}"
+                />
+              </div>
+              <!-- Email Input -->
+              <div class="mt-4">
+                <label
+                  class="mb-2 block text-left text-sm font-medium text-gray-600"
+                  for="LoggingEmailAddress"
+                  >Email Address:</label
+                >
+                <input
+                  id="LoggingEmailAddress"
+                  class="text-md focus:border-darkBlue mt-1 mb-3 block w-full rounded-lg border border-gray-300 p-2.5 pl-3 font-semibold text-gray-900 placeholder:font-normal focus:outline-none focus:ring focus:ring-blue-300 focus:ring-opacity-40"
+                  type="text"
+                  name="email"
+                  required
+                  value="{{request.user.email}}"
+                />
+              </div>
+              <div class="mt-4 ml-auto">
+                <button
+                  type="submit"
+                  class="bg-darkBlue rounded-md py-2 px-5 font-medium text-white"
+                >
+                  <ion-icon name="save"></ion-icon>
+                  Save
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
       </div>
+    </div>
 
-      <div class="p-3">
-         <label for="my-modal-3" class="w-full block p-3 border border-gray-100 flex items-center rounded-md align-middle cursor-pointer">
-            <ion-icon name="create" style="font-size: 20px; margin-right: 5px;"></ion-icon> 
-            <span>Edit Your Profile</span>
-         </label>
-         <a class="w-full block p-3 border border-gray-100 flex items-center rounded-md mt-3 align-middle"
-            href="{% url 'change_password' %}">
-            <ion-icon name="key" style="font-size: 20px; margin-right: 5px;"></ion-icon> <span>Change Password</span>
-         </a>
-         <!-- <a class="w-full block p-3 border border-gray-100 rounded-md mt-3 align-middle" href="#">
+    <div class="p-3">
+      <label
+        for="my-modal-3"
+        class="block flex w-full cursor-pointer items-center rounded-md border border-gray-100 p-3 align-middle"
+      >
+        <ion-icon
+          name="create"
+          style="font-size: 20px; margin-right: 5px"
+        ></ion-icon>
+        <span>Edit Your Profile</span>
+      </label>
+      <a
+        class="mt-3 block flex w-full items-center rounded-md border border-gray-100 p-3 align-middle"
+        href="{% url 'change_password' %}"
+      >
+        <ion-icon
+          name="key"
+          style="font-size: 20px; margin-right: 5px"
+        ></ion-icon>
+        <span>Change Password</span>
+      </a>
+      <!-- <a class="w-full block p-3 border border-gray-100 rounded-md mt-3 align-middle" href="#">
             <ion-icon name="information-circle" style="font-size: 20px; margin-right: 5px;"></ion-icon>
             <span>About</span>
          </a>
          <a class="w-full block p-3 border border-gray-100 rounded-md mt-3 align-middle" href="#">
             <ion-icon name="help-circle" style="font-size: 20px; margin-right: 5px;"></ion-icon> <span>Help</span>
          </a> -->
-      </div>
-
-   </div>
-
+    </div>
+  </div>
 </div>
 
-
 <style>
-   .setting_cards_wrapper {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-   }
+  .setting_cards_wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
 
-   .setting_card {
-      width: 50%;
-   }
+  .setting_card {
+    width: 50%;
+  }
 
-   @media screen and (max-width: 767px) {
-      .setting_card {
-         width: 100%;
-      }
-   }
+  @media screen and (max-width: 767px) {
+    .setting_card {
+      width: 100%;
+    }
+  }
 </style>
 {% endblock content %}

@@ -80,8 +80,6 @@ def dashboard(request):
 
 @login_required
 def search(request):
-
-
    if 'key' in request.GET:
       key=request.GET['key']
       if key:
